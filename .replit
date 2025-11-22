@@ -18,3 +18,29 @@ expertMode = true
 [[ports]]
 localPort = 8000
 externalPort = 80
+
+[workflows]
+
+[[workflows.workflow]]
+name = "Bash"
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash"
+
+[[workflows.workflow]]
+name = "Generate PDF (watch mode)"
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "latexmk -pvc -pdf main.tex"
+
+[[workflows.workflow]]
+name = "Preview PDF"
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "runner.sh"
